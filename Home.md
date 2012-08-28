@@ -2,12 +2,17 @@ The goal of the helper classes is to provide the maximum amount of functionality
 
 The JUnit helper can be included by implementing an interface and adding two variables, eg:
 
-
     public class WebDriverTest implements SauceOnDemandSessionIdProvider {
-    public SauceOnDemandAuthentication authentication = new SauceOnDemandAuthentication();
-    public @Rule SauceOnDemandTestWatcher resultReportingTestWatcher = new SauceOnDemandTestWatcher(this, authentication);
+          public SauceOnDemandAuthentication authentication = new SauceOnDemandAuthentication();
+          public @Rule SauceOnDemandTestWatcher resultReportingTestWatcher = new SauceOnDemandTestWatcher(this, authentication);
     
-       //rest of tests as per usual...
+          //rest of tests as per usual...
+          
+          //required by SauceOnDemandSessionIdProvider interface
+          @Override
+          public String getSessionId() {
+                return ((RemoteWebDriver)driver).getSessionId().toString();;
+          }
     }
 
 
@@ -18,6 +23,12 @@ The TestNG helper can be included by referencing a test listener and implementin
        public SauceOnDemandAuthentication authentication = new SauceOnDemandAuthentication();
     
        //rest of tests as per usual...
+
+       //required by SauceOnDemandSessionIdProvider interface
+          @Override
+          public String getSessionId() {
+                return ((RemoteWebDriver)driver).getSessionId().toString();;
+          }
     }
 
 The helper classes have been deployed to the Sauce Labs Maven repository, and can be referenced by a Maven project by including the following dependency:
