@@ -54,11 +54,3 @@ The helper classes have been deployed to the Sauce Labs Maven repository, and ca
             <version>LATEST</version>
             <scope>test</scope>
     </dependency>
-
-    <!-- Sauce Labs Maven Repository -->
-    <repositories>
-         <repository>
-           <id>saucelabs-repository</id>
-           <url>https://repository-saucelabs.forge.cloudbees.com/release</url>
-         </repository>
-    </repositories>
